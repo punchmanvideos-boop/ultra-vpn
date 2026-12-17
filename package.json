@@ -1,0 +1,29 @@
+{
+  "name": "ultra-vpn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ultra VPN \u2014 standalone open-source multi-protocol VPN, stealth router and privacy suite",
+  "scripts": {
+    "start": "bun run src/server.ts",
+    "dev": "bun run src/server.ts",
+    "bootstrap": "bash scripts/bootstrap-engines.sh",
+    "build:web": "bun build src/frontend/app.ts --outdir public/assets --minify --target browser && bun run scripts/copy-css.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun run build:web",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "desktop:deps": "bash scripts/install-tauri-deps.sh",
+    "icons": "bun run scripts/gen-icons.ts",
+    "verify": "bun run scripts/verify-ultra-vpn.ts",
+    "verify:live": "ULTRA_API=http://127.0.0.1:3000 bun run scripts/verify-ultra-vpn.ts"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "acme-client": "^5.4.0"
+  }
+}
